@@ -180,7 +180,6 @@ function ChannelApp() {
     [fetchPostsPage, filter]
   );
 
-  // Initial feed load once auth finishes, and reload ONLY if auth user actually changes (login/logout)
   useEffect(() => {
     if (authLoading) return;
     const currentUserId = user?.id ?? null;
@@ -203,7 +202,6 @@ function ChannelApp() {
     }
   }, [authLoading, filter, loadFeed, user?.id]);
 
-  // Load ?post=<id> spotlight once
   useEffect(() => {
     if (!sharedPostId || initialSharedLoadedRef.current) return;
     initialSharedLoadedRef.current = true;
@@ -1112,23 +1110,25 @@ function ChannelApp() {
 
             <div className="stream-hero">
               <div className="stream-hero-copy">
-                <h1 className="stream-hero-title">
-                  <span className="stream-live-dot" aria-hidden="true" />
-                  <span>zgen stream</span>
-                </h1>
+                <div className="stream-hero-top">
+                  <h1 className="stream-hero-title">
+                    <span className="stream-live-dot" aria-hidden="true" />
+                    <span>zgen stream</span>
+                  </h1>
+                  <button
+                    type="button"
+                    onClick={() => loadFeed(filter, { forceRefresh: true })}
+                    disabled={loadingPosts}
+                    className="refresh-pill-btn"
+                    title="Refresh feed"
+                  >
+                    ↻ Refresh
+                  </button>
+                </div>
                 <p className="stream-hero-sub">
                   Visual drops, ideas, GIFs, and files from the community.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => loadFeed(filter, { forceRefresh: true })}
-                disabled={loadingPosts}
-                className="refresh-pill-btn"
-                title="Refresh feed"
-              >
-                ↻ Refresh
-              </button>
             </div>
 
             <div className="feed-toolbar">

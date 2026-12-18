@@ -199,14 +199,79 @@ export default function Navbar({ onOpenUpload, onGoFeed, onSelectProfile }) {
     <>
       <header className="navbar-header">
         <div className="navbar-inner">
-          <button
-            type="button"
-            onClick={onGoFeed}
-            className="navbar-brand"
-            aria-label="zgen home"
-          >
-            <ZgenLogo size={32} showWordmark />
-          </button>
+          <div className="navbar-top-row">
+            <button
+              type="button"
+              onClick={onGoFeed}
+              className="navbar-brand"
+              aria-label="zgen home"
+            >
+              <ZgenLogo size={30} showWordmark />
+            </button>
+
+            <div className="navbar-actions">
+              <button
+                type="button"
+                onClick={() => requireAuth(() => onOpenUpload())}
+                className="navbar-upload-btn"
+                aria-label="Create post"
+              >
+                <span aria-hidden="true">+</span>
+                <span className="navbar-btn-label">Create</span>
+              </button>
+
+              {user ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => onSelectProfile(user.username)}
+                    className="navbar-profile-pill"
+                    title={`View @${user.username}'s profile`}
+                    aria-label={`View @${user.username}'s profile`}
+                  >
+                    <span className="navbar-mini-avatar">
+                      {user.username.slice(0, 1).toUpperCase()}
+                    </span>
+                    <span className="navbar-username">@{user.username}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setLogoutConfirmOpen(true)}
+                    className="navbar-logout-btn"
+                    title="Log Out"
+                    aria-label="Log Out"
+                  >
+                    <svg
+                      className="navbar-logout-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                      <polyline points="16 17 21 12 16 7" />
+                      <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    <span className="navbar-logout-label">Log Out</span>
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setAuthModalOpen(true)}
+                  className="navbar-login-btn"
+                >
+                  Sign In
+                </button>
+              )}
+            </div>
+          </div>
 
           <div className="navbar-search-wrap" ref={searchWrapRef}>
             <div className="navbar-search-box">
@@ -300,49 +365,6 @@ export default function Navbar({ onOpenUpload, onGoFeed, onSelectProfile }) {
                   ))
                 )}
               </div>
-            )}
-          </div>
-
-          <div className="navbar-actions">
-            <button
-              type="button"
-              onClick={() => requireAuth(() => onOpenUpload())}
-              className="navbar-upload-btn"
-            >
-              <span aria-hidden="true">+</span>
-              <span>Create</span>
-            </button>
-
-            {user ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => onSelectProfile(user.username)}
-                  className="navbar-profile-pill"
-                  title={`View @${user.username}'s profile`}
-                >
-                  <span className="navbar-mini-avatar">
-                    {user.username.slice(0, 1).toUpperCase()}
-                  </span>
-                  <span className="navbar-username">@{user.username}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setLogoutConfirmOpen(true)}
-                  className="navbar-logout-btn"
-                >
-                  Log Out
-                </button>
-              </>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setAuthModalOpen(true)}
-                className="navbar-login-btn"
-              >
-                Sign In
-              </button>
             )}
           </div>
         </div>
