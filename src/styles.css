@@ -1,3 +1,4 @@
+/* Extracted from styles_2.css with mobile full-bleed & larger cover updates */
 :root {
   --bg-void: #0b0816;
   --bg-obsidian: #100c1f;
@@ -1197,8 +1198,9 @@ textarea:focus-visible {
 
 .post-media-img {
   width: 100%;
-  max-height: 520px;
-  object-fit: contain;
+  height: clamp(290px, 68vw, 580px);
+  max-height: none;
+  object-fit: cover;
   display: block;
 }
 
@@ -1997,5 +1999,47 @@ textarea:focus-visible {
 @media (max-width: 359px) {
   .confirm-actions {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Full-bleed mobile cards & larger cover media */
+@media (max-width: 600px) {
+  .main-container {
+    padding: 8px 0 84px;
+  }
+
+  .stream-hero,
+  .feed-toolbar,
+  .shared-spotlight,
+  .shared-error-banner,
+  .empty-card,
+  .profile-top-bar,
+  .profile-card,
+  .profile-load-more-wrap {
+    margin-inline: 6px;
+  }
+
+  .post-card {
+    border-radius: 0;
+    border-inline: none;
+    padding: 12px 0 10px;
+    margin-bottom: 8px;
+  }
+
+  .post-header,
+  .post-caption,
+  .post-doc-box,
+  .post-actions-row,
+  .post-comments-section {
+    padding-inline: 10px;
+  }
+
+  .post-media-wrap {
+    border-radius: 0;
+    border-inline: none;
+  }
+
+  .post-media-img {
+    height: clamp(320px, 84vw, 540px);
   }
 }
