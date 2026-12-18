@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="zgenFavGrad" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6811FD" />
+      <stop offset="42%" stop-color="#9A3BFB" />
+      <stop offset="74%" stop-color="#E21982" />
+      <stop offset="100%" stop-color="#FD713F" />
+    </linearGradient>
+    <linearGradient id="zgenFavAccent" x1="48" y1="12" x2="18" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FD713F" />
+      <stop offset="100%" stop-color="#8F34FB" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#100C1F" />
+  <path
+    d="M15 14H47.5C49.3 14 50.2 16.2 48.9 17.5L26.2 40.5H49L44.8 50H16.5C14.7 50 13.8 47.8 15.1 46.5L37.8 23.5H19.8L15 14Z"
+    fill="url(#zgenFavGrad)"
+  />
+  <path
+    d="M46.5 14L49.5 16.8L29.5 37.2L26.2 40.5L37.8 23.5L46.5 14Z"
+    fill="url(#zgenFavAccent)"
+    opacity="0.35"
+  />
+</svg>
